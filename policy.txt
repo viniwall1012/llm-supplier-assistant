@@ -1,0 +1,8 @@
+SUPPLIER PAYMENT POLICY - FRESHMART (v3, effective Jan 2026)
+
+1. Standard payment terms are Net 60 from invoice receipt.
+2. Suppliers enrolled in Early Pay receive payment in Net 10 with a 2% discount.
+3. Early Pay enrollment requires an active account and a completed bank verification form.
+4. Short payments are investigated within 15 business days of a dispute being raised in the portal.
+5. Invoices must include PO number, UPC, quantity and unit cost. Missing fields cause rejection.
+6. Payments for suppliers with expired food safety certificates are placed on hold until renewal.
