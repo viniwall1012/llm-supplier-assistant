@@ -1,0 +1,26 @@
+## 1. Supplier Registration
+New suppliers must register on the FreshMart Supplier Portal. Registration requires a completed W-9 form, a valid EIN (Employer Identification Number), and bank details for payment. Accounts remain in Pending status until the Vendor Management team verifies all documents, which typically takes 5 to 7 business days. Suppliers cannot submit invoices or items while the account is Pending.
+
+## 2. Payment Terms
+Standard payment terms are Net 60 from the date the invoice is received. Suppliers enrolled in the Early Pay program are paid in Net 10 in exchange for a 2% discount on the invoice value. Early Pay enrollment requires an Active account and a completed bank verification form. Payment terms for perishable produce suppliers are Net 30.
+
+## 3. Invoice Requirements
+Every invoice must include the PO (Purchase Order) number, UPC (Universal Product Code), quantity, and unit cost. Invoices missing any of these fields are automatically rejected by the system. Suppliers can resubmit a corrected invoice within 30 days of rejection.
+
+## 4. Short Payments and Disputes
+If a payment is lower than the invoice amount, suppliers may raise a dispute in the portal. Disputes are investigated within 15 business days. Disputes must be raised within 90 days of the payment date; later disputes are not accepted.
+
+## 5. Chargebacks
+A chargeback is a deduction FreshMart makes from a supplier payment due to non-compliance, such as late delivery or incorrect labeling. Category Managers can approve chargeback reversals up to $10,000. Directors can approve chargeback reversals up to $50,000. Reversals above $50,000 require VP approval.
+
+## 6. Item Setup
+To list a new product, suppliers must provide UPC, case pack, unit dimensions, weight, cost, and at least three product images. Item setup requests are reviewed within 10 business days. Changes to case pack or cost on an existing item require a new item change request.
+
+## 7. Compliance and Certifications
+Food suppliers must maintain a valid food safety certificate (such as SQF or BRCGS). Payments to suppliers with an expired certificate are placed on hold until a renewed certificate is uploaded. Certificates must be renewed at least 30 days before expiry.
+
+## 8. Delivery Standards
+Deliveries must arrive within the scheduled appointment window at the distribution center. Deliveries more than 2 hours late may be refused and can result in a chargeback of $250 per occurrence.
+
+## 9. Policy Updates (2025 version - superseded)
+Under the 2025 policy, Early Pay offered Net 15 with a 1.5% discount. This version is no longer in effect.
