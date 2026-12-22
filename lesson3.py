@@ -19,6 +19,7 @@ A: No. Early Pay requires a completed bank verification form. (Clause 3)
 POLICY:
 {policy}"""
 
+
 questions = [
     "How fast can I get paid?",
     "My invoice got rejected, why might that be?",
