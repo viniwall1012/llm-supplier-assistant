@@ -1,62 +1,48 @@
-\# LLM Supplier Assistant
+# LLM Supplier Assistant
 
-
-
-An AI assistant for retail supplier support, built step by step with the OpenAI API.
-
+A RAG (Retrieval-Augmented Generation) assistant that answers retail supplier questions from a policy handbook, with section citations and "I don't know" handling. Built step by step with the OpenAI API, Chroma and Streamlit.
 Focus: reliable, testable outputs, not just demos.
 
+## Demo
 
+Run locally: `streamlit run app.py`
 
-\## What's inside
+## Architecture
 
+    handbook.txt → section chunks + metadata (current/superseded)
+      → OpenAI embeddings → Chroma (persistent vector DB)
+    question → embed → top-3 search (filtered to current policy)
+      → grounded prompt → LLM answer with citations
 
+## What's inside
 
 | File | What it does |
-
 |---|---|
+| `app.py` | Streamlit chat UI showing answers and retrieved sections |
+| `rag.py` | RAG pipeline: indexing, search with metadata filter, grounded answers |
+| `lesson1.py`–`lesson3.py` | Week 1: API basics, structured-output classifier, document grounding |
+| `lesson4.py`–`lesson7.py` | Week 2: embeddings and cosine similarity, chunking, search from scratch, full RAG |
+| `lesson8.py` | RAG on Chroma with a test run |
+| `handbook.txt` | Sample supplier handbook with deliberate traps (role limits, superseded policy, acronyms) |
 
-| `lesson1.py` | First LLM API call; temperature and token-cost analysis |
+## Key findings
 
-| `lesson2.py` | Supplier ticket classifier with JSON-schema structured outputs + a 6-case eval (6/6 pass) |
+- **Retrieval alone:** Hit@1 = 50%, Hit@3 = 100% on 4 answerable test questions, so the app retrieves the top 3 sections.
+- **Superseded-policy trap:** an outdated 2025 policy outranked the current one (similarity 0.634 vs 0.508). Fixed with metadata filtering, keeping history in the DB but excluding it from answers.
+- **Scores can't detect missing answers:** an out-of-scope question scored higher (0.324) than a valid acronym question (0.241), so "I don't know" is handled by the grounded prompt, not a score threshold.
+- **End-to-end:** 5/5 on the test set (correct role limit, current discount, acronym, Pending-account reasoning, correct refusal).
+- **Over-refusal vs hallucination (Week 1):** a strict prompt refused an answerable inference question; a few-shot example fixed it without bringing back hallucination.
+- **Cost:** about $0.0004 per chat call; the Chroma index is persistent, so documents are embedded once.
 
-| `lesson3.py` | Policy Q\&A grounded in a document, with clause citations and "I don't know" handling |
+## Roadmap
 
-| `policy.txt` | Sample supplier payment policy used for grounding |
+- [x] Week 1: LLM API, structured outputs, grounding
+- [x] Week 2: RAG with embeddings, Chroma and a Streamlit UI
+- [ ] Week 3: Eval suite (30–50 cases, LLM-as-judge, failure analysis)
+- [ ] Week 4: Agent with tool calling, deployed on Azure
 
+## Setup
 
+    pip install -r requirements.txt
 
-\## Key findings
-
-
-
-\- \*\*Over-refusal vs hallucination:\*\* a strict "answer only from the policy" prompt avoided hallucination but refused an answerable inference question. Adding a few-shot reasoning example fixed it without bringing back hallucination (4/4 pass, re-tested all cases).
-
-\- \*\*Determinism:\*\* temperature 0 gave mostly consistent answers across runs, but not identical, so evals should repeat runs.
-
-\- \*\*Cost:\*\* about $0.0004 per call on gpt-5.4-mini; output tokens were about 70% of tokens and about 93% of cost.
-
-
-
-\## Roadmap
-
-
-
-\- \[x] Week 1: LLM API, structured outputs, grounding
-
-\- \[ ] Week 2: RAG with embeddings and a vector DB
-
-\- \[ ] Week 3: Eval suite (30–50 cases, LLM-as-judge)
-
-\- \[ ] Week 4: Agent with tool calling, deployed on Azure
-
-
-
-\## Setup
-
-
-
-pip install openai python-dotenv
-
-Create a `.env` file with `OPENAI\_API\_KEY=...`, then run `python lesson1.py`.
-
+Create a `.env` file with `OPENAI_API_KEY=...`, then run `streamlit run app.py`.
