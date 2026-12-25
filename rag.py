@@ -34,7 +34,7 @@ else:
     print(f"Loaded existing index: {collection.count()} sections (no re-embedding)\n")
 
 # 3. Search with a metadata filter
-def search(question, k=3):
+def search(question, k=4):
     res = collection.query(
         query_embeddings=embed([question]),
         n_results=k,
@@ -47,6 +47,7 @@ def search(question, k=3):
 SYSTEM = """You answer supplier questions using the handbook excerpts provided.
 You may reason from the excerpts, but never add facts that are not in them.
 If the excerpts do not contain the answer, reply exactly: "I don't know based on the handbook."
+If the question is vague and the answer depends on an assumption (for example, which document or product the supplier means), state the assumption explicitly ("If you mean...") or ask a short clarifying question.
 Cite the section title(s) you used in brackets, like [5. Chargebacks]."""
 
 def answer(question):

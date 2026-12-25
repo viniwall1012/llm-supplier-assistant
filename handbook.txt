@@ -1,4 +1,4 @@
-## 1. Supplier Registration
+0## 1. Supplier Registration
 New suppliers must register on the FreshMart Supplier Portal. Registration requires a completed W-9 form, a valid EIN (Employer Identification Number), and bank details for payment. Accounts remain in Pending status until the Vendor Management team verifies all documents, which typically takes 5 to 7 business days. Suppliers cannot submit invoices or items while the account is Pending.
 
 ## 2. Payment Terms
