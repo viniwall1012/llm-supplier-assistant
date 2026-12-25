@@ -33,6 +33,7 @@ Run locally: `streamlit run app.py`
 - **End-to-end:** 5/5 on the test set (correct role limit, current discount, acronym, Pending-account reasoning, correct refusal).
 - **Over-refusal vs hallucination (Week 1):** a strict prompt refused an answerable inference question; a few-shot example fixed it without bringing back hallucination.
 - **Cost:** about $0.0004 per chat call; the Chroma index is persistent, so documents are embedded once.
+📊 Full evaluation write-up: [EVAL_REPORT.md](EVAL_REPORT.md)
 
 ## Roadmap
 
