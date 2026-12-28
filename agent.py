@@ -19,7 +19,14 @@ def get_invoice_status(invoice_id):
     if row is None:
         return {"error": f"Invoice {invoice_id} not found"}
     keys = ["invoice_id", "supplier", "amount", "paid_amount", "status", "reason"]
-    return dict(zip(keys, row))
+    result = dict(zip(keys, row))
+
+    # NEW: if there's a problem reason, attach the matching handbook policy
+    if result["reason"]:
+        hits = search(result["reason"], k=2)
+        result["related_policy"] = [{"title": h["title"], "text": h["text"]} for h in hits]
+
+    return result
 
 # ---------- Tool 2: handbook (your RAG retrieval) ----------
 def search_handbook(query):

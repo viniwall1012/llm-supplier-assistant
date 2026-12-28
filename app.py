@@ -1,5 +1,5 @@
 import streamlit as st
-from rag import answer
+from agent import run_agent
 
 st.set_page_config(page_title="FreshMart Supplier Assistant")
 st.title("FreshMart Supplier Assistant")
@@ -24,8 +24,8 @@ if question := st.chat_input("Ask about payments, invoices, chargebacks..."):
 
     with st.chat_message("assistant"):
         with st.spinner("Searching the handbook..."):
-            ans, sources = answer(question)
+	ans, trace = run_agent(question)
         st.markdown(ans)
-        st.caption("Retrieved: " + ", ".join(sources))
+        st.caption("Tools used: " + (", ".join(trace) if trace else "none"))
 
-        st.session_state.messages.append({"role": "assistant", "content": ans, "sources": sources})
+           st.session_state.messages.append({"role": "assistant", "content": ans, "sources": trace})
